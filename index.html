@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ExifExtractor — Demo & Docs</title>
+    <link rel="stylesheet" href="extractor.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="logo">EX</div>
+        <div class="title">
+          <h1>ExifExtractor</h1>
+          <p class="lead">
+            Proyecto de análisis forense: extracción de metadatos (EXIF Data) de
+            archivos de imagen.
+          </p>
+        </div>
+
+        <div class="actions">
+          <a
+            class="btn btn-ghost"
+            id="github-link"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            >Ver en GitHub</a
+          >
+          <a
+            class="btn btn-primary"
+            id="download-zip-btn"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            >⤓ Descargar ZIP</a
+          >
+        </div>
+      </header>
+
+      <main>
+        <section class="card">
+          <div class="meta">
+            <strong>Tecnologías:</strong> Python 3 • Pillow (PIL) • argparse •
+            Análisis Forense
+          </div>
+
+          <div class="warn">
+            <strong>⚠️ Nota Forense:</strong> Los metadatos de las imágenes
+            revelan información sensible (como la ubicación GPS exacta) que los
+            atacantes pueden utilizar. Use solo en imágenes de su propiedad o
+            con permiso explícito.
+          </div>
+
+          <h2>Resumen</h2>
+          <p class="lead">
+            Este script analiza el contenido binario de archivos JPG/JPEG para
+            decodificar los *tags* EXIF incrustados, que incluyen información
+            crítica del dispositivo y la captura. El objetivo principal es la
+            decodificación precisa de coordenadas GPS.
+          </p>
+
+          <h2>Cómo probar (local)</h2>
+          <ol>
+            <li>
+              Clona el repositorio e instala la librería Pillow:
+              <pre class="code">
+git clone https://github.com/siralex23/ExifExtractor.git
+cd ExifExtractor
+pip install Pillow</pre
+              >
+            </li>
+            <li>
+              Asegúrate de tener una foto **original** (no enviada por WhatsApp)
+              con las etiquetas de ubicación activadas.
+            </li>
+            <li>
+              Ejecuta el script proporcionando la ruta del archivo:
+              <pre class="code">python extractor.py nombre_de_tu_foto.jpg</pre>
+            </li>
+          </ol>
+
+          <h2>Demo: Geolocalización Oculta</h2>
+          <div class="grid-demos">
+            <div class="card demo-card">
+              <strong>Ejecución del ExifExtractor (CLI)</strong>
+              <div class="demo-wrap">
+                <img
+                  src="demo.gif"
+                  alt="Demo de Extracción de Metadatos EXIF"
+                  class="demo"
+                />
+              </div>
+              <p style="margin-top: 10px; color: var(--muted); font-size: 13px">
+                Demostración en terminal del reporte forense, mostrando el
+                modelo del dispositivo, la hora de la captura y el enlace
+                directo a Google Maps con la Latitud y Longitud.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <aside class="card">
+          <h3>Acciones rápidas</h3>
+          <p style="margin-top: 10px">
+            <a
+              class="download"
+              id="download-zip-cta"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              >⤓ Descargar proyecto (.zip)</a
+            >
+          </p>
+          <div style="margin-top: 14px">
+            <strong>Recursos</strong>
+            <p style="font-size: 13px; color: var(--muted); margin: 6px 0">
+              README:
+              <a href="#" id="readme-link" target="_blank">Ver README</a>
+            </p>
+            <p style="font-size: 13px; color: var(--muted); margin: 0">
+              Perfil:
+              <a href="https://github.com/siralex23" target="_blank"
+                >github.com/siralex23</a
+              >
+            </p>
+          </div>
+        </aside>
+      </main>
+
+      <footer>
+        <small
+          >Proyecto educativo • Análisis forense responsable • No analizar
+          archivos de terceros sin permiso</small
+        >
+      </footer>
+    </div>
+
+    <script>
+      // Configuración para generar los enlaces a GitHub
+      const GITHUB_USER = "siralex23"; // Asume el mismo usuario de proyectos anteriores
+      const GITHUB_REPO = "ExifExtractor";
+      const GITHUB_BRANCH = "main";
+
+      const repoUrl = `https://github.com/${encodeURIComponent(
+        GITHUB_USER
+      )}/${encodeURIComponent(GITHUB_REPO)}`;
+      const zipUrl = `${repoUrl}/archive/refs/heads/${encodeURIComponent(
+        GITHUB_BRANCH
+      )}.zip`;
+
+      // Actualiza todos los enlaces
+      document.getElementById("download-zip-btn").href = zipUrl;
+      document.getElementById("download-zip-cta").href = zipUrl;
+      document.getElementById("github-link").href = repoUrl;
+      document.getElementById("readme-link").href = repoUrl;
+    </script>
+  </body>
+</html>
